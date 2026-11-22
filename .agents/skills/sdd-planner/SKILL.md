@@ -86,6 +86,9 @@ a new run supplies a new allowance. An answer alone does not replenish an exhaus
 
 ## Present and settle
 
+Apply [sdd.step2.15](../../../sdd/instructions/implementation/step-2-settle.md#the-confirmation-and-the-commit)
+when the user requests implementation. Otherwise follow the presentation sequence below.
+
 1. Present outstanding Proposals and Alternatives and ask about each separately. A choice ruling is not
    final document confirmation. Record rulings in `grill.md`, apply them and remove resolved choices.
 2. If rulings change the documents, review the batch within the remaining allowance.
@@ -95,7 +98,9 @@ a new run supplies a new allowance. An answer alone does not replenish an exhaus
    Only the user's confirmation that the presented documents cover the ledger authorizes settlement.
 4. Mark the run settled, close step 2 and commit the canonical settlement paths under sdd.commit.1.
    If the commit fails, restore active run/progress state and report incomplete settlement.
-   Otherwise report settlement and stop.
+   Otherwise report settlement and stop, unless implementation is authorized under sdd.step2.15;
+   then continue through [sdd-implement](../sdd-implement/SKILL.md) in the same turn.
 
 An edit after presentation needs the same review and presentation checks before confirmation.
-Never build, deliver, push or reopen a built task's plan without explicit human re-settlement.
+Building belongs to sdd-implement. Never deliver or push here, or reopen a built task's plan without
+explicit human re-settlement.

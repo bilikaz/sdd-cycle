@@ -9,8 +9,10 @@ QA or built-code review findings. Its entry point is
 - **sdd.step3.1.** Read progress, grill rulings, settled task and implementation documents, approved evolution
   and the applicable [standing documents](../../workspace.md#standing-documents).
 - **sdd.step3.2.** Require the landed step-2 settlement commit for required documents, honoring recorded waivers
-  under [sdd.step2.9](step-2-settle.md#the-confirmation-and-the-commit). A missing prerequisite is reported;
-  build nothing and start no planning step. A refactor walk uses its recorded waiver and evolution instead.
+  under [sdd.step2.9](step-2-settle.md#the-confirmation-and-the-commit). Apply
+  [sdd.step2.15](step-2-settle.md#the-confirmation-and-the-commit) before treating missing settlement as
+  a prerequisite gap. Report any remaining missing prerequisite; build no dependent work and start no
+  unrequested drafting. A refactor walk uses its recorded waiver and evolution instead.
   Select the named task, otherwise the branch-matching task, otherwise the sole task with step 3 current;
   ask if absent or ambiguous. Open or resume its progress entry under
   [the cycle's progress rules](cycle.md#progressmd).
@@ -28,7 +30,8 @@ QA or built-code review findings. Its entry point is
 - **sdd.step3.5.** Build to the settled documents, approved evolution and applicable standing rules.
 - **sdd.step3.6.** A deviation not authorized by that context is an implementation defect; fix it.
 - **sdd.step3.7.** Record needed plan or scope adjustments under [escalation.md](escalation.md), with their
-  agent/person origin. Obtain required rulings before dependent work. Keep the original plan frozen.
+  agent/person origin. Obtain required rulings before dependent work. Keep the original plan frozen
+  except for [presentation corrections](escalation.md#presentation-corrections).
 - **sdd.step3.8.** Reference assets inform behavior; reading a mockup, spike or reference implementation
   does not authorize copying its files.
 

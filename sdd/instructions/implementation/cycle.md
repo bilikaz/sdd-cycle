@@ -73,12 +73,15 @@ retired rule keeps its number and reads *retired, see `<id>`*; a new rule takes 
 
 - **sdd.cycle.1.** The user names the step and the agent runs that step only. No step is refused for order and
   none is taken unprompted, with one exception: step 0 runs straight into step 1 (sdd.step0.12).
+  One instruction may authorize settlement and implementation together under
+  [sdd.step2.15](step-2-settle.md#the-confirmation-and-the-commit).
 - **sdd.cycle.2.** A missing prerequisite is the only refusal. Step 0 needs a brief and the Git choices
   required by its initialization procedure. Step 1 needs an initialized task; step 2 needs that task's
   completed grill or documented-bug citations. Name the missing prerequisite instead of creating it through
   an unrequested step. Step 3 requires the landed settlement commit for required documents under
-  sdd.step2.9; a refactor walk uses its recorded waiver/evolution instead. Missing settlement names
-  `sdd-plan` and stops without opening planning. Step 4 or built-code review without built work names
+  sdd.step2.9; a refactor walk uses its recorded waiver/evolution instead. Before treating missing
+  settlement as a blocker, apply [sdd.step2.15](step-2-settle.md#the-confirmation-and-the-commit).
+  Missing plan documents name `sdd-plan` and stop without drafting them. Step 4 or built-code review without built work names
   `sdd step 3` and stops. Step 5 acts on whatever the working tree holds.
 - **sdd.cycle.3.** A task may rest with a step open. An invocation to continue it re-reads `progress.md`,
   resumes that step, or states plainly that it cannot. `sdd-new-task` is always a new-task entry, never a
@@ -166,7 +169,9 @@ Use the [progress template](templates/progress.md) and its COMMENTS guidance for
   (sdd.step2.10), plus task-level `report.md` when used by that planning run.
   Standing documents follow normal step-5 delivery in their owning repositories; the local `sdd/workspace.md` is
   never committed.
-  Show the exact paths with the task documents before confirmation. These are committed in the task-record
+  Show the exact paths with the task documents before confirmation, with the combined instruction's
+  presentation timing governed by [sdd.step2.15](step-2-settle.md#the-confirmation-and-the-commit).
+  These are committed in the task-record
   repo, under the message `docs(tasks): settle <folder>`, committed by path (`git commit -- <the settlement paths>`) so nothing
   else staged in the index — a build's `git mv` included — rides along. This commit is the
   task's freeze: the settled documents it holds are what later steps build to and the QA review diffs
