@@ -54,7 +54,9 @@ that already lives in one of [the standing documents](../../workspace.md#standin
   form no convention covers is asked of the user as a planning question, never settled by the nearest
   existing example.
 - **sdd.step2.4.** The settlement commit freezes both documents. Later changes follow
-  [evolution and human-only re-settlement](escalation.md); neither a finding nor changed scope automatically reopens them.
+  [evolution and human-only re-settlement](escalation.md), including the narrow
+  [presentation correction](escalation.md#presentation-corrections) exception;
+  neither a finding nor changed scope automatically reopens them.
 
 ## Disposing of a plan review
 
@@ -86,18 +88,19 @@ that already lives in one of [the standing documents](../../workspace.md#standin
 ## The confirmation and the commit
 
 - **sdd.step2.5.** Present the documents themselves, never a summary. Only the user's word that a document
-  covers the ledger confirms it; a nod at a summary is not that word.
+  covers the ledger confirms it; a nod at a summary is not that word. An implementation request is
+  confirmation under sdd.step2.15.
   Resolve remaining Proposals and Alternatives with the user first, recording the rulings and applying
   them under the [implementation template's choice guidance](templates/implementation.md).
   A choice ruling is not final document confirmation; present the updated
   documents for that confirmation after the choices are resolved.
 - **sdd.step2.6.** On the confirmation, close the step-2 entry and make the settlement commit using the
-  canonical path boundary in [cycle.md](cycle.md), sdd.commit.1. Stop after reporting settlement; the build
-  or a further planning cycle needs its own instruction.
+  canonical path boundary in [cycle.md](cycle.md), sdd.commit.1. Stop after reporting settlement unless
+  the user also authorized implementation under sdd.step2.15. A further planning cycle needs its own instruction.
 - **sdd.step2.7.** A re-entry edits the existing `task.md` and `implementation.md` in place: append what is
   newly settled and align what it supersedes. Never a parallel document, and never a separate fix document.
-- **sdd.step2.8.** Settling and building are two separate consents: this step builds nothing. `sdd step 3` is
-  the build, and the user invokes it separately.
+- **sdd.step2.8.** Settlement and building are separate actions; the user may authorize both together
+  under sdd.step2.15. Otherwise this step builds nothing.
 - **sdd.step2.9.** A **refactor**, an **R&D** task or a **debug session** — one whose shape the build itself
   discovers, because it evolves as it is built or as the investigation finds the cause — may settle `task.md` alone, without `implementation.md`, when the user says so. The
   waiver is a ledger row in the user's words; `task.md` is then the freeze, `sdd step 3` builds to it and the
@@ -105,3 +108,13 @@ that already lives in one of [the standing documents](../../workspace.md#standin
   agent never waives it on its own. A **refactor walk** — the user inspecting the code and pointing at issues, fixed
   on the fly — settles neither document: its issue record follows the evolution template, with user rulings
   in `grill.md` and its waiver the ledger's first row. Step 3 opens on that row and each round closes with the gate.
+- **sdd.step2.15.** When a current plan exists, a user instruction to start implementation — for example,
+  "start implementation", "implement now" or "sdd step 3" — confirms that plan and authorizes its
+  settlement followed immediately by implementation. Record the instruction in `grill.md`, close step 2,
+  show and commit the settlement paths under sdd.commit.1 and enter step 3 in the same turn; do not wait
+  for another reply after showing the paths, ask for another confirmation
+  or require a separate `sdd-plan` invocation because the settlement commit is missing. Confirmation
+  accepts the option carried by the plan's body for any open Proposal or Alternative. If a choice has no
+  carried option or an essential input is missing, ask only for that information and continue work that
+  does not depend on it. Missing plan documents are still a prerequisite gap. Settlement failure prevents
+  dependent implementation; report the actual failure. This instruction authorizes no delivery or push.

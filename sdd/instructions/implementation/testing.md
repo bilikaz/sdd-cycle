@@ -16,8 +16,8 @@ The project owns its gates; this file governs their use at the end of implementa
   with a nonzero exit and does not silently skip required checks.
 - **sdd.testing.2.** Step 3 requires an executed, passing gate for each changed root. Record its command,
   environment and exit code under [step-3 verification](step-3-implement.md#test).
-  If nothing is testable, state why. A failed or unavailable required gate is incomplete verification,
-  except for the evidenced live-model observations classified under sdd.testing.40.
+  If nothing is testable, state why. A failed or unavailable required gate is incomplete verification.
+  Live-Agent check outcomes are governed separately by sdd.testing.40.
   An unconfigured gate is a missing prerequisite, not evidence that nothing is testable; resolve it before
   successful completion rather than guessing a command.
 - **sdd.testing.3.** Add missing regression coverage to the owning tests and configured gate.
@@ -35,6 +35,11 @@ The project owns its gates; this file governs their use at the end of implementa
   only when the user asks, because a rebuild is a long cycle and the dev stack is the user's working state. Tests
   run on the test stack alone. The test stack is recreated at the start of a run and left running after it —
   never stopped as teardown — so its containers, logs and data stay open to inspection.
+- **sdd.testing.42.** When a required check needs something prepared first — dependencies installed, build
+  output or test images rebuilt, the test stack recreated — prepare it and run the check. Do not ask the user
+  whether to prepare it and do not record the check as unrun for that reason. This covers the test space and
+  local build state only; the dev stack and shared services stay under sdd.testing.38 and the
+  [Docker convention](../../../project/docs/conventions/docker.md).
 - **sdd.testing.35.** Run the project's required lint, coverage and other supplemental checks where the full
   gate does not include them. Use its configured thresholds; this cycle supplies no universal coverage percentage.
 
@@ -49,20 +54,12 @@ The gate script or configuration owns its check inventory. Do not duplicate that
 
 ## The checks
 
-- **sdd.testing.40.** Real models can fail to follow requested wording, formatting or selections. When
-  the retained model response establishes that model behavior alone caused a test failure, record it in
-  the project's existing real-model observation section as **potential prompt hardening needed**, with
-  the test, expected contract, actual response and affected follow-up checks.
-  **These observations are not implementation issues and do not block step completion, QA, code review
-  or authorized delivery, even when the test runner exits nonzero.** They do not make an otherwise
-  complete review unclean, require a user waiver or require prompt hardening before continuing.
-  Preserve the actual runner exit and its non-blocking classification; never relabel a failed historical
-  run as passing. Once classified, continue the authorized cycle without repeatedly investigating the
-  same observation or retrying until the model happens to comply.
-  Deterministic application behavior remains subject to its normal assertions; missing data, failed
-  tools, transport errors and incorrect parsing of valid model output remain failures. Record follow-up
-  checks prevented by model behavior as unrun, without treating those prevented checks as a blocker of
-  their own. Complete independently required application checks before claiming their coverage.
+- **sdd.testing.40.** Apply the consuming project's [live-Agent testing convention](../../../project/docs/conventions/testing.md#additional-shared-rules)
+  before planning, running or assessing Agent checks. That convention owns their permitted assertions,
+  dependencies and gate status. Record critical application verification and noncritical Agent-check
+  outcomes separately. Preserve actual runner exits and historical observations; never relabel a failed
+  historical run as passing. Record checks not run, and prove deterministic application defects through
+  the owning scripted contract checks rather than inferring correctness from Agent-authored output.
 - **sdd.testing.7.** Assert observable behavior and results rather than incidental implementation details.
 - **sdd.testing.8.** Mock at external boundaries through their real interfaces, not private methods.
 - **sdd.testing.37.** **Test a shared mechanism once, not once per value it carries.** When many values undergo

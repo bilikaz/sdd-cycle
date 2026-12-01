@@ -16,7 +16,7 @@ The original plan stays frozen so later agents can distinguish the baseline from
 
 - **sdd.escalation.4.** Evolution records adjustments to the settled requirements or design, including
   scope changes approved by the user. Read approved evolution with the original plan; it governs the affected
-  parts without editing `task.md` or `implementation.md`. Ordinary fixes that restore the agreed behavior
+  parts without editing `task.md` or `implementation.md`, except under sdd.escalation.12. Ordinary fixes that restore the agreed behavior
   need their finding disposition, not an evolution row for every code edit.
 - **sdd.escalation.5.** Use the [evolution template](templates/evolution.md).
   Mark who initiated each change: **agent** or **person**. An agent proposal remains pending until the
@@ -41,4 +41,15 @@ The original plan stays frozen so later agents can distinguish the baseline from
 
 - **sdd.escalation.10.** A frozen plan's factual misstatement takes an evolution row marked correction,
   with the initiating agent/person and supporting evidence. It needs no new ruling when the intended answer
-  is already settled. Keep the original documents frozen; there is no automatic step-2 reconciliation.
+  is already settled. Keep the original documents frozen, except under sdd.escalation.12; there is no
+  automatic step-2 reconciliation.
+
+## Presentation corrections
+
+- **sdd.escalation.12.** The implementing agent may make a minimal Markdown/Mermaid presentation repair
+  or fix a link to its already intended target in a settled document. The correction must preserve wording,
+  user quotations, rulings, names, values, flows, file plans, acceptance criteria and verification requirements.
+  Record it as an agent-origin correction in `evolution.md`, with the applicable rule and why meaning is
+  unchanged. Preserve the original settlement commit; never amend it for this repair. This needs no step-2
+  re-entry, re-confirmation or waiver. Any change to meaning, or uncertainty about that boundary, follows
+  the ordinary escalation and re-settlement rules. Reviewers still report rather than edit.

@@ -26,7 +26,7 @@ This file owns the loop and its stops.
   on its return, open a new step-2 entry for the dispositions. Waiting for guidance or confirmation stays within
   the current step-2 entry.
 - Give each plan-review lead the task and the current documents only; it treats your request as a user's.
-- A decision needed to go on is a Guidance stop; a choice that can wait is disposed **named** and presented with
+- A decision needed to go on is a Guidance pause; a choice that can wait is disposed **named** and presented with
   the documents. Present outstanding choices only at presentation, never between review waves.
 - Default to **five review dispatches per delegated run**, unless the user instructs another limit.
   Start a new run at zero; resume an active run's saved count. Increment before dispatch, including
@@ -52,7 +52,7 @@ a valid open choice with one consistent option in the body can wait for presenta
 A decision needed to continue drafting or remove a genuine defect goes to Guidance.
 Ask no decision questions between review waves.
 
-## Stops
+## Pauses and stops
 
 - **Clean:** current documents satisfy
   [sdd.cycle.5](../../../sdd/instructions/implementation/cycle.md#review-cleanliness).
@@ -63,11 +63,10 @@ Ask no decision questions between review waves.
   If user rulings change them, record/apply those rulings and hand back the outstanding review.
   Further dispatch needs the user's instruction to continue or extend the limit.
 - **Guidance:** a decision prevents a consistent draft or leaves a genuine defect unresolved.
-  Record it in the register with what it blocks and ask the user before another dispatch.
-  Keep the run active while awaiting the answer. When the user answers or accepts the proposed choices,
-  record/apply the ruling and automatically resume the same run within its remaining review allowance;
-  do not require a separate instruction to continue.
-  A valid open Proposal or Alternative alone is not this stop.
+  Record it in the register with what it blocks and ask the user before another dispatch. Keep the run
+  active while waiting. When the user answers, record and apply the ruling, then continue the delegated
+  process within its saved review allowance; require no separate instruction to continue.
+  A valid open Proposal or Alternative alone is not this pause.
 - **Cycling:** the same defects recur without progress or fixes reverse one another.
   Hand back the issue and needed ruling; valid alternatives belong in the template's choice sections.
 - **Review failure:** return a repairable coverage gap to the original lead under sdd.cycle.6;
@@ -79,12 +78,16 @@ Ask no decision questions between review waves.
 On hand-back, persist unresolved choices/findings in the plan or register and link them in the reply.
 Mark the run handed-back and leave step 2 current; no separate occasion entry under
 [sdd.progress.5](../../../sdd/instructions/implementation/cycle.md#progressmd).
-Waiting for guidance, choices or document confirmation keeps the run active. Answering its pending
-questions resumes that run automatically under Guidance. Hand-back for the limit, cycling or a review
-failure, or settlement, ends the run. A later user instruction to continue starts a new allowance;
-answering a choice does not extend an exhausted review limit.
+Waiting for guidance, choices or document confirmation keeps the run active. Answering a pending question
+resumes the already delegated process; a Guidance pause does not end that delegation or reset the saved
+dispatch count. If a run was marked handed-back only because it awaited that answer, restore it to active
+and continue with its saved count. Actual hand-back or settlement ends the run; a later instruction to start
+a new run supplies a new allowance. An answer alone does not replenish an exhausted review allowance.
 
 ## Present and settle
+
+Apply [sdd.step2.15](../../../sdd/instructions/implementation/step-2-settle.md#the-confirmation-and-the-commit)
+when the user requests implementation. Otherwise follow the presentation sequence below.
 
 1. Present outstanding Proposals and Alternatives and ask about each separately. A choice ruling is not
    final document confirmation. Record rulings in `grill.md`, apply them and remove resolved choices.
@@ -95,7 +98,9 @@ answering a choice does not extend an exhausted review limit.
    Only the user's confirmation that the presented documents cover the ledger authorizes settlement.
 4. Mark the run settled, close step 2 and commit the canonical settlement paths under sdd.commit.1.
    If the commit fails, restore active run/progress state and report incomplete settlement.
-   Otherwise report settlement and stop.
+   Otherwise report settlement and stop, unless implementation is authorized under sdd.step2.15;
+   then continue through [sdd-implement](../sdd-implement/SKILL.md) in the same turn.
 
 An edit after presentation needs the same review and presentation checks before confirmation.
-Never build, deliver, push or reopen a built task's plan without explicit human re-settlement.
+Building belongs to sdd-implement. Never deliver or push here, or reopen a built task's plan without
+explicit human re-settlement.

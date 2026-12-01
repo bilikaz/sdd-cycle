@@ -12,9 +12,11 @@ Follow step-3 entry for task selection, landed settlement or recorded waiver, an
 Read progress, grill, required plans, approved evolution and applicable standing documents.
 When fixing findings, read the returning report; ask if that selection is ambiguous.
 
-Missing settlement or a missing/mismatched task branch is a prerequisite gap: report it and stop,
-without opening planning, creating a branch or switching away. Open/resume and close the step-3 entry
-yourself.
+Before treating missing settlement as a prerequisite gap, apply
+[sdd.step2.15](../../../sdd/instructions/implementation/step-2-settle.md#the-confirmation-and-the-commit):
+an implementation request confirms the current plan and authorizes settlement followed by the build.
+A missing plan or a missing/mismatched task branch remains a prerequisite gap: report it without drafting
+plans, creating a branch or switching away. Open/resume and close the step-3 entry yourself.
 
 ## Work
 
@@ -27,7 +29,9 @@ yourself.
 - Build to the original plan plus approved evolution. Check current source when fixing and append dispositions
   using [the report's Dispositions section](../../../sdd/instructions/implementation/templates/report.md#dispositions).
   Every returning finding gets a disposition.
-- Keep plans frozen. Record adjustments and agent/person origin under the evolution rules.
+- Keep plans frozen under the evolution rules, including their narrow
+  [presentation correction](../../../sdd/instructions/implementation/escalation.md#presentation-corrections) exception.
+  Record adjustments and agent/person origin there.
   Only explicit human re-settlement reopens step 2.
 - Test representative behavior under
   [sdd.testing.37](../../../sdd/instructions/implementation/testing.md#the-checks).

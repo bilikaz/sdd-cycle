@@ -41,10 +41,12 @@ Draft from the resolved ledger or an explicit human instruction to re-settle, fo
 Follow [sdd.step2.5–6](../../../sdd/instructions/implementation/step-2-settle.md#the-confirmation-and-the-commit):
 resolve open choices, then present the updated task documents with the exact
 [settlement paths](../../../sdd/instructions/implementation/cycle.md#commits).
-Only the user's word that the presented documents cover the ledger confirms them; a nod at a summary does not.
+Confirmation follows sdd.step2.5 and
+[sdd.step2.15](../../../sdd/instructions/implementation/step-2-settle.md#the-confirmation-and-the-commit).
 On that confirmation, close the step-2 entry, commit those paths,
-report settlement and stop.
+then stop unless implementation is also authorized under sdd.step2.15; in that case hand directly to
+[sdd-implement](../sdd-implement/SKILL.md) in the same turn.
 Without confirmation, leave step 2 current and commit nothing. Apply new rulings, present updated documents
 again, then wait for confirmation. If the settlement commit fails, report it and keep step 2 current.
 
-This skill neither builds nor pushes. Reviewer suggestions do not replace user rulings.
+Building belongs to sdd-implement; this skill never pushes. Reviewer suggestions do not replace user rulings.
