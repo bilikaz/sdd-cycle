@@ -30,7 +30,8 @@ completed rounds. A still-running dispatch needs a reachable agent; an unreachab
    fix rounds; hand off context if it becomes unavailable.
    The fixer takes pre-wave checkpoints; tell it to keep them when returning to you, so they are undone only
    at your hand-back.
-2. Only a completed implementation with passing required verification proceeds to a fresh
+2. Only a completed implementation with required verification satisfied under
+   [the testing rules](../../../sdd/instructions/implementation/testing.md#the-checks) proceeds to a fresh
    [sdd-qa](../sdd-qa/SKILL.md) lead. An incomplete result stays with the fixer when it can address the cause;
    missing prerequisites or required decisions go to the user. Do not dispatch QA to disguise failed gates.
    If the fixer cannot complete or returns the same unresolved cause without progress, hand that cause

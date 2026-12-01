@@ -63,7 +63,10 @@ Ask no decision questions between review waves.
   If user rulings change them, record/apply those rulings and hand back the outstanding review.
   Further dispatch needs the user's instruction to continue or extend the limit.
 - **Guidance:** a decision prevents a consistent draft or leaves a genuine defect unresolved.
-  Record it in the register with what it blocks and hand it back before another dispatch.
+  Record it in the register with what it blocks and ask the user before another dispatch.
+  Keep the run active while awaiting the answer. When the user answers or accepts the proposed choices,
+  record/apply the ruling and automatically resume the same run within its remaining review allowance;
+  do not require a separate instruction to continue.
   A valid open Proposal or Alternative alone is not this stop.
 - **Cycling:** the same defects recur without progress or fixes reverse one another.
   Hand back the issue and needed ruling; valid alternatives belong in the template's choice sections.
@@ -76,9 +79,10 @@ Ask no decision questions between review waves.
 On hand-back, persist unresolved choices/findings in the plan or register and link them in the reply.
 Mark the run handed-back and leave step 2 current; no separate occasion entry under
 [sdd.progress.5](../../../sdd/instructions/implementation/cycle.md#progressmd).
-Waiting for choices or document confirmation keeps the run active.
-Hand-back or settlement ends the run. A later user instruction to continue starts a new allowance;
-an answer to a pending question alone does not authorize another review loop.
+Waiting for guidance, choices or document confirmation keeps the run active. Answering its pending
+questions resumes that run automatically under Guidance. Hand-back for the limit, cycling or a review
+failure, or settlement, ends the run. A later user instruction to continue starts a new allowance;
+answering a choice does not extend an exhausted review limit.
 
 ## Present and settle
 

@@ -49,16 +49,20 @@ The gate script or configuration owns its check inventory. Do not duplicate that
 
 ## The checks
 
-- **sdd.testing.40.** Live models can deviate from requested wording, formatting or selections. When the
-  retained model response establishes that such a deviation alone caused an assertion to fail, log it as
-  **potential prompt hardening needed**, with the test, expected contract, actual response and affected
-  follow-up checks. It is a non-blocking model observation, not an implementation defect or a reason to
-  fail verification or stop review. Preserve the actual runner exit and this classification when an
-  existing runner reported it as a failure; never relabel that historical run as passing. Do not retry
-  until the model happens to comply. Deterministic application behavior remains subject to its normal
-  assertions; missing data, failed tools, transport errors and incorrect parsing of valid model output
-  remain failures. Record any follow-up checks prevented by the observation as unrun, and complete
-  independently required application checks before claiming their coverage.
+- **sdd.testing.40.** Real models can fail to follow requested wording, formatting or selections. When
+  the retained model response establishes that model behavior alone caused a test failure, record it in
+  the project's existing real-model observation section as **potential prompt hardening needed**, with
+  the test, expected contract, actual response and affected follow-up checks.
+  **These observations are not implementation issues and do not block step completion, QA, code review
+  or authorized delivery, even when the test runner exits nonzero.** They do not make an otherwise
+  complete review unclean, require a user waiver or require prompt hardening before continuing.
+  Preserve the actual runner exit and its non-blocking classification; never relabel a failed historical
+  run as passing. Once classified, continue the authorized cycle without repeatedly investigating the
+  same observation or retrying until the model happens to comply.
+  Deterministic application behavior remains subject to its normal assertions; missing data, failed
+  tools, transport errors and incorrect parsing of valid model output remain failures. Record follow-up
+  checks prevented by model behavior as unrun, without treating those prevented checks as a blocker of
+  their own. Complete independently required application checks before claiming their coverage.
 - **sdd.testing.7.** Assert observable behavior and results rather than incidental implementation details.
 - **sdd.testing.8.** Mock at external boundaries through their real interfaces, not private methods.
 - **sdd.testing.37.** **Test a shared mechanism once, not once per value it carries.** When many values undergo
