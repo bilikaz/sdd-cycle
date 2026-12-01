@@ -46,7 +46,7 @@ project. Apply adopted rules to new and changed code; record project wiring and 
 | [data-model-naming.md](data-model-naming.md) | Tables plural; named id columns; prefer join-table uniqueness, natural keys, independent UUIDs, then internal auto-increment surrogates |
 | [ownership-keys.md](ownership-keys.md) | Never upsert on a key that decides ownership; never unbind the last credential |
 | [destructive-actions.md](destructive-actions.md) | A delete names exactly what it destroys; deleted listed items leave visible tombstones |
-| [testing.md](testing.md) | Mock at the port, drive real engines, assert structure; a model-dependent result is judged over runs |
+| [testing.md](testing.md) | Test application contracts deterministically; live-Agent checks only confirm output exists and are always noncritical |
 
 ## Where the project has them
 

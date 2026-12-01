@@ -11,13 +11,12 @@
    detection). The mock fakes the *destination*, not the *mechanics*.
 3. **Structural assertions over text matching.** Assert facts the pipeline
    guarantees (file landed in the right bucket, every blocker was posted inline, the
-   thread was resolved) rather than regexing free-form output. With LLMs in the loop
-   this is mandatory: assert on what the system *did* with the output, not the
-   output's wording.
+   thread was resolved) using deterministic fixtures rather than regexing free-form
+   output. Live-Agent checks follow rule 13.
 4. **Deterministic paths get deterministic tests.** Where a pipeline has
    deterministic short-circuits, test those without the expensive/flaky dependency;
-   reserve end-to-end-with-model tests for genuinely model-dependent judgments, and
-   keep their assertions tolerant of model variance.
+   drive other application paths with explicit inputs and controlled responses at
+   the model port. Live-Agent checks follow rule 13.
 5. **Test configs come from production defaults** — spread the exported defaults and
    override the field under test.
 6. **Fixtures are data, not code** — scenario folders with declarative config; adding
@@ -59,26 +58,39 @@
 
 ## Additional shared rules
 
-10. **Assert by canary, never by model prose.** Plant a distinctive value in the fixture — a record id, a made-up
-   phrase — and assert it surfaces in the observable output (the answer, the cited source id). A grounded answer
-   echoes the canary; a hallucination doesn't. Ride the same fixture for checks off recorded truth: was the tool
-   called, which id was retrieved, is a score in its expected band.
+10. **Canaries belong to deterministic fixtures.** Give scripted requests and controlled model-port responses
+    distinctive values so assertions catch incorrect mapping, retrieval or publication. Assert the owning
+    application's behavior from those known inputs. Live-Agent checks follow rule 13.
 11. **A fixture varies the fields it is meant to distinguish.** A fixture that sets two related fields equal, or
    leaves one at zero, cannot catch the code swapping, summing or confusing them. Give each field a value that
    appears nowhere else in the fixture, and prefer realistic uneven numbers over `1, 2, 3`.
 12. **Test a shared mechanism once, not once per value it carries.** When many values ride one mechanism (config
    keys through one reader, routes behind one guard, fields through one mapper), one representative value proves
    it. Test a value on its own only where its own logic lives: its validation, its default, its use.
-13. **Test model-dependent behaviour on the real model.** End-to-end tests run against the real model.
-    Classify observed model deviations under [the live-model testing rule](../../../sdd/instructions/implementation/testing.md#the-checks).
-    Fake only what has no test
-    value — the outbound transport (post to a recording stub). Mechanics that depend on determinism (content-hash
-    dedup of model-written text) run on a deterministic test-double backend (see
-    [pluggable-backends](pluggable-backends.md)).
-14. **Give the model the full menu.** When behaviour is a classification or selection, the test seed enables every
-    option, including ones a deployment ships off. A correct result is then a genuine choice, and every existing
-    test becomes a durability check: a new option must not pull other cases sideways. Never trim the menu to make
-    a test green; fix the prompt.
+13. **A live-Agent check only verifies that output was produced.** When a real Agent or model chooses actions
+    or authors the output, output existence is the only permitted automated assertion. Do not assert its content,
+    wording, language, schema, structure, formatting, correctness, canaries or quality. Do not assert its Skill or
+    Tool choices, arguments, call order/count, retries, reasoning steps or completion time. This applies to text,
+    generated files and other Agent-authored artifacts. A watchdog may bound the check's execution. At expiry,
+    retain the observed output/no-output outcome; the timeout itself is not an application-correctness assertion.
+
+    Live-Agent checks are always optional and noncritical. Keep them separate from required CI; their outcomes
+    must never fail or prevent a critical application gate, its postconditions, or delivery verification. No
+    application test, prerequisite, fixture or coverage claim may depend on live-Agent output or behavior.
+
+    Validate application contracts with scripted calls, known fixture inputs and controlled model-port responses.
+    These deterministic tests may assert parsing/validation, authorization, persistence, file publication,
+    conversion, document structure, previews and other application-owned behavior. A known document source sent
+    directly to a generator is such a fixture; a document authored by a live Agent is not. Deterministic provider
+    test doubles follow [pluggable backends](pluggable-backends.md). Register a test-only scripted provider
+    through the normal adapter registry and run the actual Agent/application runtime. Injected callbacks may
+    inspect its configuration, system prompt, messages and offered Tools, then return fixed text or Tool calls.
+    These tests may assert application-owned wiring and effects from those controlled inputs. Keep fixture
+    behavior explicit and isolated between tests; never silently replace a real provider with the fake.
+14. **Exercise configured choices through deterministic fixtures.** For application-owned classification or
+    selection, include the relevant configured options and drive the distinct branches with controlled inputs.
+    Do not reduce the available options to conceal a deterministic defect. Choose representative cases under
+    rule 12; live-Agent choices follow rule 13.
 15. **End-to-end runs on an isolated, disposable, self-seeding environment — never dev or prod.** Its own project
     name, ports and volumes; disposable storage so every boot seeds fresh from the migrations (persist only
     expensive-to-fetch assets). Wait on observables with a bounded coarse poll that returns the moment the
