@@ -31,6 +31,11 @@ through their own door, and a package never imports itself by its name.
    outside enters each item by its path, and a package hands a catalog over as a path wildcard in its `exports`,
    never as a mirror of it. A dependency shown by path is a dependency seen; one dissolved into a mirror is the
    one that hides a dead item at the gate.
+6. **No app imports another app's code.** Apps meet only at the shared stores and at the workspace's shared
+   packages, each entered by its door. Code two apps both need moves into a package, which then owns it for both
+   consumers; a package is made for a real shared need, never ahead of one, and what only one app does stays in
+   that app. Storybook is the only exception: the preview tool has no source of its own and loads what it shows
+   directly from where it lives — an app, a package or any other part of the repository.
 
 ```ts
 // services/auth/realm.ts
