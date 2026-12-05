@@ -34,6 +34,18 @@ require a populated architecture map, glossary, conventions or decision log.
 
 Point subagents at the same specific documents and verified execution boundaries.
 
+## Disposable application environment
+
+The application is a development/test project with no live users or production data. Replace obsolete
+application behavior, routes, structures and data directly. Do not add redirects, legacy aliases,
+backward-compatibility layers, backfills or upgrade/data migrations to preserve earlier application
+states. For application model changes, update the definitions and recreate the affected dev/test
+state instead of maintaining an upgrade path. Reset and reseed the application's data when the work
+requires it; existing test data needs no preservation approval.
+
+Framework schema initialization remains part of a fresh setup. Scope replacement and resets to this
+application's identified resources under [the workspace boundaries](sdd/workspace.md#repository-and-document-boundaries).
+
 ## What the instruction set governs
 
 The task cycle, one task at a time in `project/docs/tasks/<folder>/` (named per [cycle.md](sdd/instructions/implementation/cycle.md#the-task-folder)) — steps 0–5 whose rules carry stable
