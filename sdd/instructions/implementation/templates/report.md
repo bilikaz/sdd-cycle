@@ -14,6 +14,8 @@ END COMMENTS -->
 <!-- COMMENTS
 Each finding names the file:line or section, defect and reason, grounded in a rule, user ruling or
 specific behavioral evidence. Quote only what explains or locates it. Use severity under sdd.step4.10.
+A finding about behavior — a failure, a race, an ordering, a missing guard — states in Why the ordinary
+sequence of use that reaches it. One that needs a coincidence to be reached is left out.
 Report only actionable issues. Missing or skipped required work, implementation or review coverage belongs here.
 Apply sdd.cycle.8 to distinguish execution reporting from settlement requirements.
 An empty table is valid. Omit info observations, praise, process notes and extra report sections.

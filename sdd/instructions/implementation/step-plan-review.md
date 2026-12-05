@@ -116,13 +116,15 @@ The detailed responsibilities live in each agent definition:
   [shared report template](templates/report.md), following its COMMENTS guidance.
 - **sdd.plan-review.13.** The same lead reads every report and verifies every finding against the required
   plan documents, `grill.md`, the conventions and the reviewers' source evidence. It checks the location,
-  factual basis and severity, plus complete ledger coverage, documentation integrity, every convention assignment,
+  factual basis, reach and severity, plus complete ledger coverage, documentation integrity, every convention assignment,
   reviewers' source evidence and reported limits, reasons for skipped reviewers and shared concerns.
   Request missing evidence from the original reviewer, or dispatch a fresh agent in that same role with its
   guide and current inputs if unavailable. For follow-up, request the evidence in its reply; do not assign
   an existing report as a fresh output file. The lead adds needed clarification to the relevant finding
   before finalizing the round. Unresolved gaps remain incomplete coverage. Verification and excluded claims need
-  no separate audit narrative in the final report.
+  no separate audit narrative in the final report. Reach is how ordinary use arrives at a finding about
+  behavior: the lead leaves out one that states no reach or that needs a coincidence to be reached. A finding
+  grounded in a convention rule or a grill row needs no reach.
 - **sdd.plan-review.14.** The lead writes the final document, merging duplicate findings.
   It preserves material disagreements in the finding's reason when they
   cannot be resolved by evidence. Freeze current findings before consulting the newest previous final review,
@@ -131,7 +133,9 @@ The detailed responsibilities live in each agent definition:
   explicitly. Questions also receive a row in `open-questions.md`. The lead reports the final document and
   its coverage status and cleanliness under the linked rule and report template.
   An open Proposal or Alternative is not automatically a defect. If an unanswered question exposes a defect,
-  give it the severity of that consequence.
+  give it the severity of that consequence. A finding whose remedy is a mechanism the user has not settled —
+  a guard, a validation, a lock, a retry, a timeout, a recovery path — is such a question: it receives its
+  `open-questions.md` row for the user's ruling and no blocker or major severity.
 - **sdd.plan-review.16.** Findings go to step 2 under
   [sdd.step2.10](step-2-settle.md#disposing-of-a-plan-review). A new authorized round reuses the assignment
   and source guides against the updated plan. The lead provides the final report and coverage status for
