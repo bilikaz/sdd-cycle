@@ -44,6 +44,7 @@ project. Apply adopted rules to new and changed code; record project wiring and 
 | Topic | Rule in one line |
 |---|---|
 | [data-model-naming.md](data-model-naming.md) | Tables plural; named id columns; prefer join-table uniqueness, natural keys, independent UUIDs, then internal auto-increment surrogates |
+| [paging.md](paging.md) | A list pages by page number and limit; any other paging mechanism is a question for the user, never a silent change |
 | [ownership-keys.md](ownership-keys.md) | Never upsert on a key that decides ownership; never unbind the last credential |
 | [destructive-actions.md](destructive-actions.md) | A delete names exactly what it destroys; deleted listed items leave visible tombstones |
 | [testing.md](testing.md) | Test application contracts deterministically; live-Agent checks only confirm output exists and are always noncritical |
