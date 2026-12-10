@@ -15,6 +15,12 @@ does not delegate the loop; without delegation, name `sdd-implement` and stop.
 Select the task under [step-3 entry](../../../sdd/instructions/implementation/step-3-implement.md#entry),
 including its settlement or recorded waiver.
 
+**Mandatory before any task edit or delegation:** personally read the complete current convention set for
+every participating repository, including project-specific additions and named exceptions, to learn the
+conventions that govern the work. Read the bodies in full; indexes, search excerpts and a delegate's coverage
+do not substitute for this read. Report any contradictions you happen to notice while reading, citing the
+conflicting passages.
+
 Record delegation as a verbatim G-row in grill.md. Keep the run's state in the task's `report.md`: an
 `## Implementer run` table — State (`active` · `handed-back`) · Fixer · Rounds · In flight — and under it a
 `Reviews:` list, one line per returned QA or code-review report with its Summary counts only. No step knows this file.
