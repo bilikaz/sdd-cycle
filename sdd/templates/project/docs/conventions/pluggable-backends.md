@@ -21,9 +21,10 @@ Code that is bundled for more than one target must not import a backend library.
    file, one map entry, and one union member — no edits to callers. The map, not a
    hand-maintained switch, is what resolves a record to its adapter; the neutral result
    type is what keeps the feature from branching on the backend everywhere.
-4. **Validate and default the discriminant where records are stored.** Persisted records
-   are untrusted: coerce an unknown backend value to a safe default, and derive
-   backend-dependent defaults (ports, regions, limits) from the chosen backend.
+4. **Validate the discriminant and refuse an unknown value.** The configuration boundary rejects an invalid
+   backend selector; it never replaces it with another backend. Deterministic tests exercise that same
+   production validation. Absence uses a default only where that fallback is explicitly declared.
+   Backend-dependent defaults (ports, regions, limits) derive from the valid selected backend.
 5. **A real backend without its credentials is off; a test double is a backend of its own.**
    Every real backend needs *something* configured before it can reach the outside world (a
    base url, an api key, a client id and secret). When a required value resolves **empty**,
@@ -60,8 +61,8 @@ the build far from the edit.
 
 - Name the operations the feature needs and nothing more; that interface is the adapter
   contract. Each adapter wraps one library and returns the neutral type.
-- Put the backend discriminant on the stored record; default + validate it at the store
-  boundary, and derive backend-specific defaults from it there.
+- Put the backend discriminant on the stored record; validate it at the store
+  boundary, refuse invalid values and derive backend-specific defaults from the valid choice.
 - Resolve backend via a `discriminant → adapter` map. Adding one is a new file plus a
   map entry plus a union member — never a caller edit.
 - Give every real adapter a readiness check on its credentials, and serve none that is not

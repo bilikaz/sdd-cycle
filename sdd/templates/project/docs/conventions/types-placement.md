@@ -2,8 +2,8 @@
 
 **Rule.** Every folder with a shared contract has a `types.ts` — but it holds
 *vocabulary* (names multiple modules must speak), not every type in the folder.
-Small domain functions that belong to the contract are welcome there (URL dispatch,
-canonical predicates).
+Domain behavior belongs to its owning class; `types.ts` holds the shared type vocabulary, not free domain
+functions.
 
 ## Promotion test — a type moves to `types.ts` when ANY of:
 
@@ -36,28 +36,20 @@ acquire no import sites) but *name* result types when passing them onward — so
 function's result type often promotes while its args type stays put. That's the
 rule working, not an inconsistency.
 
-## Where functions live: `types.ts` vs `shared.ts` vs colocation
+## Where behavior lives
 
-The same promotion logic governs functions, with one extra distinction — does the
-function define *meaning* or do *work*?
+Domain predicates, dispatch rules and orchestration are members of their owning class, including when several
+modules use them. A domain rule with no instance dependencies is a static member. Dependency-bearing assembly
+and I/O are methods of the class holding those dependencies. Their shared types still promote under the tests
+above; placing a type in `types.ts` does not move its behavior there.
 
-- **`types.ts`** also holds small functions that are part of the vocabulary: they
-  define what a domain term means (a canonical predicate like "open bot thread", a
-  URL→implementation dispatch, a scope-join format every sink must reproduce).
-  Changing one changes the *meaning* of the contract, so it lives with the contract.
-- **`shared.ts`** holds cross-cutting *helpers* used by multiple sibling modules:
-  multi-step assembly and orchestration work (build the prompt envelope, load
-  colocated assets, construct a metric from a result). They encode shared mechanics,
-  not domain meaning. A contract is **never** placed in `shared.ts`, and a folder
-  that has no such helpers has no `shared.ts`.
-- **Colocation** — a helper with a single consumer stays in (or next to) that
-  consumer, exactly like a single-owner type. It promotes to `shared.ts` only when a
-  second sibling genuinely needs it — essential or universal duplication, not incidental
-  look-alikes.
+A pure domain rule used by both UI and server belongs to a browser-safe owning class in a shared module, with
+static members. Both sides import that class; its module carries no server dependencies. Shared types follow
+the promotion tests above.
 
-Litmus: if rewording the function would change what a domain statement *means*,
-it's vocabulary → `types.ts`. If it would only change *how* work gets done, it's a
-helper → `shared.ts` (if shared) or colocated (if not).
+Only domain-neutral argument-only utilities may remain free functions. A utility used by several sibling modules
+may live in `shared.ts`; a single-consumer utility stays beside its consumer. Domain contracts are never placed
+in `shared.ts`.
 
 ## Crossing a package boundary: `import type` is a compile-time edge, not a runtime one
 
