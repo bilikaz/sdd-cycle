@@ -18,6 +18,8 @@ The step entry point is [sdd-plan](../../../.agents/skills/sdd-plan/SKILL.md).
   Open or resume one step-2 progress entry; a plan review closes it and the disposal that follows opens a new one ([sdd.progress.6](cycle.md#progressmd)).
   Questions arising during planning add ledger answers within this entry, without opening
   step 1 again.
+  Apply [sdd.step1.19](step-1-grilling.md#the-interview) to discussed and recorded decisions before drafting
+  and settlement; a conflict found here remains a step-2 question until the user settles it.
 - **sdd.step2.12.** Populate relevant sections of [workspace.md](../../workspace.md) from the setup answers in
   the ledger and verified project configuration. Do not invent hosts, commands, remotes or project-document
   homes. Keep unknown values unconfigured and unused sections explicitly not applicable. Existing standing

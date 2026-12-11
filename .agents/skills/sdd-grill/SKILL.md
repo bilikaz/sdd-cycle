@@ -25,6 +25,8 @@ Questions within a running step 2 stay with step 2 without closing its progress 
   [interview](../../../sdd/instructions/implementation/step-1-grilling.md#the-interview) and
   [answer-ledger rules](../../../sdd/instructions/implementation/step-1-grilling.md#grillmd--the-answer-ledger).
 - Record setup answers in `grill.md` as the procedure's Entry requires; step 2 populates `workspace.md`.
+- Apply the mandatory [convention-conflict check](../../../sdd/instructions/implementation/step-1-grilling.md#the-interview)
+  under sdd.step1.19 before treating decisions as resolved or closing the grill.
 - Handle unanswerable questions under
   [sdd.register.1–3](../../../sdd/instructions/implementation/cycle.md#registers).
   A deferrable register row need not block close. A required unanswered choice keeps step 1 current;
