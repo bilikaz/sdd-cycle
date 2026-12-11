@@ -57,6 +57,18 @@ grilling process below.
   ([workspace.md](../../workspace.md#standing-documents)) the moment it is used, and sharpen a fuzzy word to its canonical term.
 - **sdd.step1.10.** Surface a contradiction between what the user says and what the documents say; never
   smooth it over.
+- **sdd.step1.19.** **Challenge convention conflicts and return for a decision.** At entry, when a decision
+  is proposed or revised, and before closing, check the task's discussed and recorded decisions against the
+  applicable available project conventions. This includes the user's suggestions and earlier agreements,
+  not only the agent's proposals, and covers every design choice, not only names. If a choice conflicts with
+  a convention and the discussion did not explicitly identify and settle that conflict, bring it back to the
+  user: cite the exact rule, explain the conflict and its consequences, and present the convention-following
+  choice and the proposed exception or rule change. Do not treat agreement with the choice as informed
+  approval of an exception; do not silently override the choice or apply it while the conflict is unresolved.
+  Record the user's explicit ruling with the affected rule and scope under sdd.step1.13. An unresolved
+  conflict is a required question under sdd.step1.16. A conflict discovered after step 1 follows this same
+  challenge in the current step, under that step's change rules; it does not reopen completed progress.
+  Absent project conventions remain absent evidence, not a requirement to invent them.
 - **sdd.step1.11.** Where a question compares states, it is a table — one row per item, one column per state,
   the differing cells marked — with the recommendation in one line under it.
 - **sdd.step1.12.** Land accepted terms, conventions and decisions under
@@ -80,7 +92,8 @@ Use the [grill template](templates/grill.md); its COMMENTS block defines the ans
 ## Closing
 
 - **sdd.step1.16.** Step 1 closes when required scope choices are resolved; on a bug, each named defect has its
-  citation. Deferrable register entries do not block close. An unanswered required choice keeps step 1
+  citation, and the convention-conflict check in sdd.step1.19 is complete. Deferrable register entries do not
+  block close. An unanswered required choice keeps step 1
   current: name what is needed and wait rather than inventing an answer or repeatedly asking it.
   Step 2 owns writing the plan documents.
 - **sdd.step1.17.** The agent closes the step-1 entry under sdd.progress.2. Its chat completion report
