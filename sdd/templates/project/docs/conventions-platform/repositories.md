@@ -75,7 +75,8 @@ report), and knows nothing of why.
    names and converts the values by the type each field's schema declares — a boolean field reads its 0/1 column
    as a boolean, a number field reads a count as a number, a JSON field is written as its text. A JSON null is
    SQL NULL — written as the absence, filtered with `IS NULL`; a column that holds a JSON null is `JSON NULL` — and a
-   JSON value filters as its document, the bound text cast to JSON. A field derived
+   JSON value filters as its document, the bound text cast to JSON. Native SQL-array fields are declared in `RepoTable.arrays`; the base passes their
+   JavaScript arrays directly to the configured driver. Other schema arrays retain JSON encoding. A field derived
    from a column is a read-only expression (`passwordSet`: whether `password_hash` is set) — or from a joined one
    (`fileCount`: a category's files, read through the repo's `join`) — and what never leaves
    the store (a hash, a stored key) is a server-only field — read only when named in `fields`, never in an

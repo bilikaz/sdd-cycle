@@ -13,7 +13,7 @@ placement rule.
 1. **One DB column = one table line.** Never two columns on one line — no "`x` / `y`" rows, not even
    `created_at` / `updated_at`. Two columns means two things a query can address separately; the doc
    line count mirrors that.
-2. **`Type` is the DDL truth** — MySQL type + NULLness + PK mark, the exact form the migration copies.
+2. **`Type` is the DDL truth** — the selected database’s native type + NULLness + PK mark, the exact form the migration copies.
 3. **`Description` states the role of the column**, current tense, no migration scars; it says *what it
    is for*, not where it came from.
 4. **Column naming law**: an id column names the thing it references — `user_id`,

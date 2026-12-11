@@ -113,13 +113,13 @@ the object or throwing the App error, and never seeing the framework.
          userId: owner.userId,
        },
        {
-         role: "admin",
+         roles: ["admin"],
        },
      );
      await usersRepo.update(
        { userId },
        {
-         role: "owner",
+         roles: ["owner"],
        },
      );
    });
@@ -182,7 +182,7 @@ the object or throwing the App error, and never seeing the framework.
 
    async createInTransaction(dto: UserCreateDto): Promise<PlatformUserEntity> {
      const { userId } = await this.params.usersRepo.transaction(async () => {
-       const created = await this.params.authService.authRealm.createUser(dto.email, undefined, dto.role,
+       const created = await this.params.authService.authRealm.createUser(dto.email, undefined, dto.roles,
          dto.userId);
        // the mail's queue row — a record of this action, on its transaction
        await this.params.emailService.send({
@@ -201,7 +201,7 @@ the object or throwing the App error, and never seeing the framework.
          currentValue: {
            userId: created.userId,
            email: dto.email,
-           role: dto.role,
+           roles: dto.roles,
          },
        });
        return created;

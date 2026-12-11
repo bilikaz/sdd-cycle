@@ -13,9 +13,9 @@ reuse is enforced** — a hundred near-identical variants is the failure mode.
    **commit-on-Enter** (one SearchInput with the ↵ affordance); an enum filter is a **select** whose first option
    is "Any ‹field›" (`Any role`, `Any status`) — never a control that cycles on click; a date window is one
    `PeriodRange` (a period preset filling From and To, two cells), opening on Last 7 days. All filter fields share
-   one width (~1/6 of the row), and the bar holds the fields only. Under it, at the right: while any filter is set,
-   a red **Reset** button (`destructive`) that clears them all, on its own line; under it the pager, the result
-   count part of it ("6 entries · ‹ Prev 1 / 1 Next ›") — never a button beside loose text.
+   one width (~1/6 of the row), and the bar holds the fields only. While any filter is set, a red **Reset** button (`destructive`) clears them all and sits beside the
+   filters on the same row, aligned with their controls; it wraps only when space requires. The compact pager sits under the filter row or in the owning card header, rendered once. Its result
+   count is part of it ("6 entries · ‹ Prev 1 / 1 Next ›"); supported page-size selection belongs inside it.
 3. **Small edit/new screens place the EDIT card left, informational card(s) right.** Large working surfaces
    follow rule 11's width. The head carries
    a back-link eyebrow and the title only — Save/Delete never live in a page header. Cancel/Save sit at
@@ -28,7 +28,8 @@ reuse is enforced** — a hundred near-identical variants is the failure mode.
 6. **Action rows** (support/settings cards): label + one quieter description line, hairline between rows,
    and a controls column whose buttons share a minimum width and exactly the input height beside them.
 7. **A form field must map to a served endpoint field** — a control with nothing behind it is a defect,
-   not a placeholder. The reverse also binds: if the api serves it, some screen offers it.
+   not a placeholder. Served query parameters do not automatically require standalone controls; each screen offers the
+   controls its settled workflow needs.
 8. **Composition over per-form props for cross-cutting blocks**: socials are ONE component composed after a form
    (`Form + AuthDivider + SocialButtons`), never a per-form prop — edit once, appears everywhere.
 9. **Buttons: every button is bordered, and a surface has exactly one primary.** One primary, the only filled
@@ -50,9 +51,9 @@ reuse is enforced** — a hundred near-identical variants is the failure mode.
     - **A field's description**, where the user asked for one (rule 14), sits under its control — never in the
       card's description, which a form does not carry.
     - **A value the user may not change** is still a field: shown disabled (an identity fixed at creation),
-      with no reason under it unless the user asked for its words (rule 14). When the whole form is refused
-      (your own account, the owner), every field is disabled and Save carries the reason as its
-      `disabledReason`, shown beside it.
+      with no reason under it unless the user asked for its words (rule 14). When the whole form is refused, every field and Save stay disabled.
+      The signed-in user’s own role/status editor carries no redundant explanation; other refusal wording
+      appears only where the settled task requests it.
     - **The control follows the value:** a value from a registry or a fixed set is a **select**, never free
       text; an on/off value is a **switch** with its field label above and the state as its text (`Status` ·
       `Active` / `Disabled`); many-of is a multi-select, or a checkbox group for a short fixed set, long text a
@@ -64,7 +65,7 @@ reuse is enforced** — a hundred near-identical variants is the failure mode.
     - **Width follows the working surface.** Small forms and detail cards take one quarter of the row
       (`Grid columns={4}`, or the side column of `main-aside`); a screen with fewer small cards leaves the
       remaining space empty. Large editors, JSON/code views, comparisons and tables use the full available
-      content width. A screen with its own settled layout keeps it, such as the account page's three columns.
+      content width. A screen with its own settled layout keeps it, such as the account page's left stack and double-width Sessions area.
 12. **A comparison reads left to right, newer to older.** The value you are on stands at the left (a draft, an
     entry's state after the action), the one it is compared with at the right (the active config, the state
     before): a line only on the left is green (added), a line only on the right red (removed). The comparing view

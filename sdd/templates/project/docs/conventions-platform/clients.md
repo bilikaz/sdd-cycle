@@ -21,7 +21,7 @@ with one instance, exported and named after its class.
    the query and the body in one object, the same fields the route validates — [dtos](dtos.md) rule 1) and
    answers what the route answers (its entity, the list envelope over one, or its response DTO), each imported
    from the shared packages ([dtos](dtos.md) rule 6): `usersApi.update({ userId,
-   role })`. A route with no input takes no DTO. A type the client declares for itself is a hand copy.
+   roles })`. A route with no input takes no DTO. A type the client declares for itself is a hand copy.
    An ordinary client method may take one optional final `abortSignal?: AbortSignal` as local transport
    control, passed only to the fetch wrapper's signal option. It is not part of the path, query, body,
    shared DTO or decoded answer. The client retains no controller or signal state.
