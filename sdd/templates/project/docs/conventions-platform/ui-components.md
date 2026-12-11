@@ -9,9 +9,8 @@ is built in the design system first, then used.
 1. **No raw markup in pages.** Headings, paragraphs, lists, cards, grids, buttons, chips, quotes, code
    blocks, media blocks, nav, footers — each is a component. A raw element tag in a page module is a
    defect.
-2. **A page contributes state and data wiring, not markup.** An interactive composite (a hero with an
-   input, a variant toggle) may live in a page module, but its internals are built from the
-   design-system components.
+2. **A page contributes state, data wiring and screen composition.** Its page-private logical components
+   follow [screens](screens.md) rule 3; their shared UI building blocks follow rules 16–17.
 3. **A visual defect is fixed in the owning component, never at the call site.** No one-off utility
    class, no inline `style`, no per-page patch — one fix corrects every page at once. A genuinely
    data-driven value (a brand colour that comes from data) is a prop of the component that renders it.
@@ -36,34 +35,53 @@ A rule a reviewer must remember is a rule an agent breaks; each of these makes a
    the design system itself; even the document root is one of its layouts. An app that is not a design-system
    consumer — framework-free, importing `@template/core` only — may hand-write its few pages, coloured with the
    design system's token values.
-9. **The tier check.** The design-system tiers (primitives, components, the raw generated source) exist in
-   exactly one place. A consumer holding its own design-system folder, or a feature module holding one of
-   those tiers, fails the build. A feature module's `ui/` holds only feature-only composites and
-   feature-only layouts.
-10. **Promotion, never a copy.** A module composite or layout that a second feature needs as-is moves into the
-    design system; features never import each other, and a second copy is never made. One the second feature
-    would need changed is not promoted: each composes its own (rule 15).
-
+9. **The tier check.** The design-system tiers exist in exactly one place. A consumer or feature module
+   holding its own copy of those tiers fails the build. Feature-specific ownership follows rule 17;
+   a private `ui/` folder does not turn a dedicated screen composition into a shared element.
+10. **Promotion, never a copy.** When another feature needs an existing universal element, composite or
+    layout unchanged, move it into its owning design-system tier; features never import each other or
+    maintain second copies. Similar compositions follow rule 15 rather than being promoted together.
 
 ## Shape
 
 11. **A primitive is one element with named options.** Its whole look is its props (`<Input label error size
     startIcon>`): a form control carries its own label, description, error message, icons and size; no second
-    piece dresses it. How it lines up beside its neighbours is a layout's job, never a primitive's option.
+    piece dresses it. Primitives expose a consistent **small, medium and large** size scale; an existing
+    `default` option names the medium size. Variants, sizes and icon options extend that same primitive.
+    How it lines up beside its neighbours is a layout's job, never a primitive's option.
 12. **The design system holds what the screens use.** A piece arrives with the first screen that needs it, not
     ahead of it; an unused piece is removed. A smaller set is one an agent can learn whole.
 13. **Extend before adding.** A need that looks like an existing piece becomes a named option on that piece.
     A new piece is added only when its **shape** differs (its layout, not its content), and the change that
-    adds it names the existing piece it was checked against. Content is never a piece: a list of sessions is
-    an `ActionRowList` fed session data, not a `SessionList`.
-14. **A form is a piece only when it is shared** — used by two or more screens, or by the same screen in two
-    or more apps (the auth faces). A one-screen, one-app form is composed inline in its view from `Form` and
-    the primitives; it gets no file, no export and no story of its own. It becomes a piece the moment a
-    second screen or app needs it (rule 13).
-15. **Shared means identical, not similar.** The shared package holds a form, a view or a composite only when
-    every layer and screen that uses it takes it as-is. When it is likely to drift between layers or screens
+    adds it names the existing piece it was checked against. Content alone does not define a shared piece:
+    session data goes into `ActionRowList`; screen-specific logic follows rule 16.
+14. **A form is a piece only when it is shared** — used unchanged by two or more screens or apps and
+    qualifying under rule 17. A one-screen, one-app form belongs to its screen or a page-private logical
+    component, composed from `Form` and the primitives. It gets no separate shared-tier entry; extraction
+    follows rules 13 and 17.
+15. **Shared means identical, not similar.** A piece must first qualify for a shared tier under rule 17,
+    and every layer and screen that uses it takes it as-is. When it is likely to drift between layers or screens
     (other labels, other explanations, other blocks), each screen composes its own from the package's pieces
-    in the app, and it never enters the design system.
+    instead of coupling the compositions through one shared piece.
+16. **Screens and their logical parts compose catalogued UI.** Every design-system primitive, component,
+    composite or layout they consume has a Storybook story. Page decomposition follows
+    [screens](screens.md) rule 3; story ownership for those logical components follows
+    [story-catalog](story-catalog.md) rule 7. A missing reusable visual shape is added to its owning
+    design-system tier with stories before use. The markup and styling restrictions in rules 1 and 8
+    also apply inside page-private logical components.
+17. **Shared tiers describe universal reuse.** A **component** is a bare, standalone reusable element with
+    its own element-level behavior, such as a table or modal. A **composite** combines primitives and
+    components into a universal reusable unit, such as a table with filters, Reset and pagination,
+    navigation, or action rows. A **layout** arranges arbitrary content, such as Stack, Grid or Tabs.
+    A **page layout** provides reusable slots for a heading, actions, sidebar, content or footer;
+    it chooses no domain-specific fields or business workflow. **Skeleton** names a loading placeholder.
+    **Screens never belong in `packages/ui`.** Every screen, including login, and its dedicated view belong
+    to the owning application under `apps/<app>/`. Its product-specific tables, result dialogs and forms
+    are screen compositions, which may split into page-private logical components
+    ([screens](screens.md) rule 3). These private files and named exports remain available to their owning
+    page; they get no separate shared-tier entries. Reusable authentication controls or forms qualify for
+    shared tiers by the same rules as other elements. A screen view having a story does not make it shared
+    or change its application ownership ([story-catalog](story-catalog.md) rule 7).
 
 ## Why
 

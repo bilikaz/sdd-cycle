@@ -1,6 +1,6 @@
 # Story catalog: one colocated story per component; namespace titles per app in a shared catalog
 
-**Rule.** Every UI component and every screen ships a **colocated** story file next to it, the
+**Rule.** Every design-system element and screen view ships a **colocated** story file next to it, the
 story **title** is derived from its path and namespaced by the root it belongs to, and every story
 runs as a test in the gate. A component with no story is invisible
 in the catalog — reviewers can't see it, visual regressions go uncaught, and a copied
@@ -26,9 +26,12 @@ title namespace is what keeps a shared catalog collision-free.
 4. **Titles are derived from the file path, never set by hand — and namespaced per root.** The
    catalog maps each story root to a title prefix, so the sidebar *is* the folder tree and a moved
    file re-titles itself. One owner takes the bare paths — the shared design-system package when
-   there is one — and every app prefixes its own (`app-a/modules/…`); keep the prefix uniform
-   within a root. A hand-written `title` is a defect: it drifts from the folder the moment the
-   file moves.
+   there is one — and every app prefixes its own; keep the prefix uniform within a root.
+   App-owned screen views use **`<app>/<domain>/<screen>`**, for example `admin/bundles/list`,
+   `admin/users/detail` or `storefront/account/login`. The domain identifies the product area;
+   separate module and feature levels are not added for that same area. Story roots and their path-derived
+   titles reflect this ownership; story exports name the screen's states. A hand-written `title` is a defect:
+   it drifts from the folder the moment the file moves.
 5. **Stories are type-checked and run, per root.** Stories are never shipped, yet a typecheck in
    the gate compiles them — the root's own, where its stories sit inside it, or a dedicated stories
    `tsconfig` where the root's runtime one leaves them out — so a broken story (wrong props after a
@@ -42,10 +45,17 @@ title namespace is what keeps a shared catalog collision-free.
    element — state, data, backend calls, app config, routing — has nothing to show: its look is the wrapped
    element's, already catalogued, and the end-to-end test proves its behaviour in the page. A screen is
    storied as its view (pure props: every state — empty, field errors, a multi-step branch, a server
-   error), never as the container around it; storying both shows the same screen twice.
+   error), never as the container around it; storying both shows the same screen twice. The view and its
+   colocated stories stay in their owning app under [ui-components](ui-components.md) rule 17; the shared
+   catalogue discovers them there. Catalogue inclusion does not require moving a screen into the UI package.
+   Page-private logical components ([screens](screens.md) rule 3) compose existing UI elements and belong to that screen's
+   implementation. They need no individual catalogue entries; their behavior is covered through the owning
+   screen view or page integration checks.
 8. **One canvas per piece, placeholders in its parts.** A piece's first story shows every named option at once
-   ("All states"), so a reviewer compares instead of clicking through; a further story exists only for what a
-   static canvas cannot show (open, typing, toggling), and two stories that render the same are one too many. A
+   ("All states"), so a reviewer compares instead of clicking through. Primitive comparisons include the size
+   scale from [ui-components](ui-components.md) rule 11 alongside supported visual variants and icon-only
+   or icon-with-text compositions. Further stories cover only what a static canvas cannot show
+   (open, typing, toggling); two stories that render the same are one too many. A
    wrapper (a layout, a composite with parts) fills each part with a labelled placeholder sized like the real
    part, so its blocks and their sizes show; one "Example" story may fill it with real contents. How pieces
    line up next to each other is shown on the layout that lines them up, never on the piece.
@@ -70,7 +80,7 @@ gap for a fake one.
 
 ## How to apply
 
-- Treat a missing `*.stories.tsx` like a missing test: the component isn't done. Add it in the
+- Treat a missing `*.stories.tsx` for a design-system element or screen view like a missing test. Add it in the
   same change; if a component genuinely can't be storied, record why, don't just omit it.
 - Decide the title scheme **before** a second app joins the catalog. One root owns the bare
   paths; every other root prefixes its titles with its own name. Keep the prefix uniform within
