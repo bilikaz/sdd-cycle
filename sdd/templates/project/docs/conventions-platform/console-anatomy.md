@@ -16,7 +16,8 @@ reuse is enforced** — a hundred near-identical variants is the failure mode.
    one width (~1/6 of the row), and the bar holds the fields only. Under it, at the right: while any filter is set,
    a red **Reset** button (`destructive`) that clears them all, on its own line; under it the pager, the result
    count part of it ("6 entries · ‹ Prev 1 / 1 Next ›") — never a button beside loose text.
-3. **Edit/new screens are two columns: the EDIT card left, informational card(s) right.** The head carries
+3. **Small edit/new screens place the EDIT card left, informational card(s) right.** Large working surfaces
+   follow rule 11's width. The head carries
    a back-link eyebrow and the title only — Save/Delete never live in a page header. Cancel/Save sit at
    the form's foot. Identity fields (a slug, a language) stay visible but disabled once immutable.
 4. **Deletion is a list-row action with a confirm modal.** An editor may remove draft sub-records through
@@ -60,11 +61,10 @@ reuse is enforced** — a hundred near-identical variants is the failure mode.
       controls sit in its header; Copy/Paste controls sit at its foot.
     - **No per-field action buttons:** one Save commits every changed field; a separate button beside a
       field (Disable, Change role) is not an edit form's shape.
-    - **A card is a quarter of the row by default.** An edit card or a detail card takes one quarter at full
-      width (`Grid columns={4}`, or the side column of `main-aside`); a screen with fewer cards leaves the rest
-      of the row empty rather than stretching them. A table card spans more (a list's rows, the main
-      three quarters), and a screen whose own settlement rules another layout keeps it (the account page's
-      three columns).
+    - **Width follows the working surface.** Small forms and detail cards take one quarter of the row
+      (`Grid columns={4}`, or the side column of `main-aside`); a screen with fewer small cards leaves the
+      remaining space empty. Large editors, JSON/code views, comparisons and tables use the full available
+      content width. A screen with its own settled layout keeps it, such as the account page's three columns.
 12. **A comparison reads left to right, newer to older.** The value you are on stands at the left (a draft, an
     entry's state after the action), the one it is compared with at the right (the active config, the state
     before): a line only on the left is green (added), a line only on the right red (removed). The comparing view
