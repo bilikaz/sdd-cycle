@@ -66,3 +66,10 @@ use already refuses loudly, or for leftover state the normal read excludes and t
     ordering, a retry, an abuse — or a protection nobody settled — a guard, a validation, a lock, a probe,
     a timeout, a recovery — is put to the user to rule on. Until the user approves it, it changes no plan,
     no document and no code.
+13. **Validate the data ordinary users and internal integrations send.** Treat ingestion from cooperating
+    internal systems and normal user input as mostly correct, readable data. Validate the agreed DTO shapes,
+    required fields, storage limits and business rules. Handle realistic mistakes such as missing values,
+    broken quoting and incomplete payloads from connection failures through the normal parsing and validation
+    paths. Do not invent character filters, normalization, defensive branches or synthetic tests for maliciously
+    constructed text or arbitrary malformed values outside the expected data. Such protections need an explicit
+    requirement. Keep the agreed authentication and authorization checks.

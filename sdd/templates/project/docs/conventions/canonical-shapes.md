@@ -103,5 +103,17 @@ special-cases collapse into ordinary absent-capability errors.
     stored time is already date-times, where converting would cost more than it returns, keeps date-times; either
     way the field's name says which it is ([naming](naming.md) rule 9).
 
+13. **Trim and lowercase text IDs by default.** Strip surrounding whitespace and convert identifiers
+    to lowercase before validation, storage and lookup. Preserve case only when the field's contract
+    intentionally requires case-sensitive identity. Apply the same normalization to other fields
+    defined as case-insensitive. Use it consistently for creates, updates, filters and migration inputs.
+    Preserve internal whitespace. Keep the original spelling of case-sensitive values and display text.
+    Where a protocol requires exact spelling or bytes, preserve the original input for that protocol.
+
+14. **Apply case-insensitive search in the query.** When a search should ignore case on a field
+    whose spelling matters, compare `LOWER(column) LIKE LOWER(:pattern)` in SQL or use the repository's
+    equivalent case-insensitive predicate. Bind the pattern as a parameter. Keep stored values,
+    exact lookups and uniqueness rules unchanged.
+
 Rules 2 and 3 are enforced by type-aware lint rules where the project wires them; ESLint has no standard rule for
 either.

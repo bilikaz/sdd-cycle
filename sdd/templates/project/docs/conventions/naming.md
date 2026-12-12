@@ -92,12 +92,10 @@ merging. Both directions count: a name must not raise false expectations either
    system has is a row of its own alongside a shared one, the name says that membership — the scope's own word plus
    the family's word — not a metaphor for the copying.
 
-18. **A field that holds a thing's word is named for the thing, never `name`.** The typed word of a category is
-   `category`, of a RAG `rag`, of a tag `tag` — never `name`, `title` or `label`. A generic field reads fine in
-   its own table and loses its meaning everywhere it travels: a message, a log line, a form error or a join
-   saying "name xyz" leaves the reader asking *the name of what?*; "category xyz" answers it. The same holds for
-   the column, the entity field, the DTO field and the refusal code built from it (`category_in_use`, never
-   `name_in_use`).
+18. **Name a field for what it holds.** Entity names and descriptive field names are both legitimate.
+   Keep the existing field name when it describes the value accurately. Never rename a field solely
+   to match its table or entity. Follow the user's terminology. When the intended meaning is unclear,
+   ask the user to guide the choice.
 
 ## Why
 
