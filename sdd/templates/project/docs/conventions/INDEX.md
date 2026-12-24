@@ -33,7 +33,7 @@ project. Apply adopted rules to new and changed code; record project wiring and 
 |---|---|
 | [fail-loudly.md](fail-loudly.md) | A path that cannot know the answer refuses — never a plausible substitute; a blind guard fails |
 | [error-handling.md](error-handling.md) | Normalize what is caught; a message states what failed; per-item catch in batches; bound calls that can hang |
-| [logging.md](logging.md) | Structured events under scoped child loggers; logging never fails what it observes |
+| [logging.md](logging.md) | Structured events under scoped child loggers; logging never fails what it observes; the level says whether a failure was predicted |
 | [configuration.md](configuration.md) | One env read point; typed config injected; exported defaults; settings validated by shape and then taken as correct; fail fast at boot |
 | [composition-root.md](composition-root.md) | One visible root per process; dependencies injected down, never acquired ambiently |
 | [capability-injection.md](capability-injection.md) | Platform parts installed onto a shared context at the root; agnostic code gates on their presence |

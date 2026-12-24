@@ -71,6 +71,19 @@ Name the exact key, source, type, required/default behavior and consumer. Descri
 behavior and when changes take effect if relevant. For secrets, name the configuration reference.
 END COMMENTS -->
 
+### Log records
+
+| Record | Level | Written when | Reason for the level |
+|---|---|---|---|
+| <Event name> | <`error` / `warn` / `info` / `debug`, or the split> | <The condition that writes it> | <Why this level under the logging convention> |
+
+<!-- COMMENTS
+List every log record the task adds or whose level it changes, under the project's logging convention.
+Propose the level here so that it is agreed before the code is written. Name the split where one catch
+writes the record at a level that depends on the error. State the reason for a record that always takes
+one level. Omit the group when the task touches no log record.
+END COMMENTS -->
+
 ### WebSocket
 
 #### <Connection endpoint / namespace>
