@@ -35,13 +35,14 @@
    | Level | Log it when | Why |
    |---|---|---|
    | `error` | Nobody planned for the failure, or a service the application calls is down. The call passes the thrown error. | Someone has to look. An `error` is what the project's error reporting receives; which reporter is plugged into the logger is the project's choice. |
-   | `warn` | The code planned for the failure and dealt with it: a typed application error met in a catch, a retry that is still running, a request its client broke off, a start refused by its own check. | Nothing happened that the code did not expect. The log keeps the trail. |
+   | `warn` | The code planned for the failure and dealt with it: a typed application error met in a catch, a request its client broke off, a start refused by its own check. | Nothing happened that the code did not expect. The log keeps the trail. |
    | `info` | An ordinary event worth finding later: a process starting, configuration resolved, a scheduled task's result. Never a failure. | It is what is read to work out what the system did and when. |
    | `debug` | Detail that helps only while one fault is hunted. | Always on, it would bury the rest. The level setting filters it out. |
 
 10. **One catch, one decision.** Where a catch takes any error, the level depends on which one came: a typed
     application error or a request its client broke off is a `warn`; any other error, an outage of a service
-    included, is an `error`. One shared helper decides. No catch writes its own test.
+    included, is an `error`. The level never depends on when or how often a failure happens: in a retry,
+    a queue's loop or any other loop, the first time and the hundredth are treated the same. One shared helper decides. No catch writes its own test.
 11. **A record that always takes one level against rule 10 states its reason** in a `@why` block at the call
     ([source comments](source-comments.md)).
 12. **A failure that ends the process is reported once.** It is not lost because the process exits first, and
