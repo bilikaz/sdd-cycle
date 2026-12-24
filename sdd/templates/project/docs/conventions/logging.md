@@ -34,7 +34,7 @@
 
    | Level | Log it when | Why |
    |---|---|---|
-   | `error` | Nobody planned for the failure, or a service the application calls is down. The call passes the thrown error. | Someone has to look. An `error` is what the project's error reporting receives; which reporter is plugged into the logger is the project's choice. |
+   | `error` | Nobody planned for the failure, or a service the application calls is down. The call passes the thrown error when there is one. | Someone has to look. An `error` is what the project's error reporting receives; which reporter is plugged into the logger is the project's choice. |
    | `warn` | The code planned for the failure and dealt with it: a typed application error met in a catch, a request its client broke off, a start refused by its own check. | Nothing happened that the code did not expect. The log keeps the trail. |
    | `info` | An ordinary event worth finding later: a process starting, configuration resolved, a scheduled task's result. Never a failure. | It is what is read to work out what the system did and when. |
    | `debug` | Detail that helps only while one fault is hunted. | Always on, it would bury the rest. The level setting filters it out. |
