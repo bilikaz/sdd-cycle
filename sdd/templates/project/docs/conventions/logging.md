@@ -42,7 +42,9 @@
 10. **One catch, one decision.** Where a catch takes any error, the level depends on which one came: a typed
     application error or a request its client broke off is a `warn`; any other error, an outage of a service
     included, is an `error`. The level never depends on when or how often a failure happens: in a retry,
-    a queue's loop or any other loop, the first time and the hundredth are treated the same. One shared helper decides. No catch writes its own test.
+    a queue's loop or any other loop, the first time and the hundredth are treated the same. The logger
+    decides: a catch hands the error to the logger's one call for a caught failure and writes no test of
+    its own.
 11. **A record that always takes one level against rule 10 states its reason** in a `@why` block at the call
     ([source comments](source-comments.md)).
 12. **A failure that ends the process is reported once.** It is not lost because the process exits first, and
