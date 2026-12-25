@@ -16,8 +16,9 @@ with their owning class, and function modules hold utilities that name no domain
    its owner controls its lifetime. Holding state, performing I/O or receiving a service dependency does
    not by itself require registration. Choose the form by how callers obtain it and who owns its lifetime.
    Registered core services extend the core's service base, are declared in the manifest and are taken
-   from the app by path and class. Their home is the core's `src/services/<name>/index.ts` when several
-   apps use them, or `<app>/src/services/<name>/index.ts` when one app does. Callers obtain registered
+   from the app by path and class. Their public entry is `packages/core/src/services/<name>/index.ts`
+   for shared services or `<app>/src/services/<name>/index.ts` for one app. Apply [naming](naming.md)
+   rule 5 to decide where the class is implemented. Callers obtain registered
    services through that registration; no factory hands them out.
 3. **A feature's own logic is its feature service.** Logic only one feature's routes call stays that
    feature's `service.ts` ([services](services.md)); it takes a registered service as a dependency when it

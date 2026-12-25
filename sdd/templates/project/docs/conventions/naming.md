@@ -24,11 +24,13 @@ merging. Both directions count: a name must not raise false expectations either
    plumbing is `transport`, with directional verbs `send` / `receive` (the canonical
    channel pair — never HTTP verbs like `postX`, never `listen` for an awaited
    one-shot). A reader opening `client.ts` must find the thing they call.
-5. **`index.ts` is only ever a folder's public face** — a barrel or a registry. A barrel exists
-   only at a LAYER's public face and exports the audited list of what outside consumers actually
-   use — not everything the layer contains. Inner folders normally need no barrel (internals
-   import each other directly); delete barrels that serve nobody. An `index.ts` that holds real
-   content is content — give it a content name (`catalog.ts`), don't let it pose as a barrel.
+5. **`index.ts` is the folder's public entry point.** It may implement up to two exported classes
+   or standalone functions in total for one concern. Count each public implementation once, including
+   a default export or a function exposed through a variable. Supporting error classes, data objects,
+   constants, schemas, types, internal declarations, class methods and re-exports do not count.
+   With three or more public implementations, group them by concern in descriptive files and keep
+   only explicit re-exports in `index.ts`. The same rule applies to `index.tsx`.
+   Follow [one door](one-door.md) rules 4–5 for internal dependencies and catalogues.
 6. **Error subclasses are `<X>Error`** (`LLMValidationError`), never sentence
    fragments (`<X>Failed`). One family is named the other way round, so its kinds
    sort together: the API's domain errors are `AppError` + its kind

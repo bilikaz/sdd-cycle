@@ -66,7 +66,14 @@ use already refuses loudly, or for leftover state the normal read excludes and t
     ordering, a retry, an abuse — or a protection nobody settled — a guard, a validation, a lock, a probe,
     a timeout, a recovery — is put to the user to rule on. Until the user approves it, it changes no plan,
     no document and no code.
-13. **Validate the data ordinary users and internal integrations send.** Treat ingestion from cooperating
+13. **Ask even when a similar guard already exists.** Existing code does not establish that the user
+    approved the original guard or wants it elsewhere. If a similar guard exists, name it, cite its
+    file and function, and explain what triggers it and what it does. State where the
+    proposed guard would run, what it would check and what would happen if the check failed. Ask the
+    user explicitly whether to add it there. This also applies when calling shared code would introduce
+    the guard into a new workflow. Wait for approval under rule 12. Changing the original guard requires
+    its own ruling.
+14. **Validate the data ordinary users and internal integrations send.** Treat ingestion from cooperating
     internal systems and normal user input as mostly correct, readable data. Validate the agreed DTO shapes,
     required fields, storage limits and business rules. Handle realistic mistakes such as missing values,
     broken quoting and incomplete payloads from connection failures through the normal parsing and validation

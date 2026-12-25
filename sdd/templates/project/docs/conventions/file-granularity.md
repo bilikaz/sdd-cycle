@@ -16,10 +16,10 @@ or one class of a few lines; a folder of many such files is read as many concern
    apart, or when one piece is imported from outside the folder on its own — never because a piece is small.
 4. **The door rule does not ask for a file per piece.** What a door and its files share moves out of the door into
    a few grouped files, not one per helper ([one-door](one-door.md) rule 4).
-5. **A worker is one file.** A worker's folder holds its `index.ts` alone: the worker class and what only it uses. A
-   worker file grown large holds what is not the worker's — data other modules also read, a client, a domain rule —
-   and that moves to the module it belongs to (core's `llm` holds the LLM records the workers read), never into a
-   second file beside the worker.
+5. **Keep a worker and its private helpers together.** A worker with one or two public
+   implementations lives in its `index.ts` under [naming](naming.md) rule 5. Above that limit,
+   keep the same entry point and re-export the implementations from named files. Shared data,
+   clients and domain rules belong to the modules that own them.
 
 ## Why
 

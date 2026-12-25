@@ -22,9 +22,9 @@ through their own door, and a package never imports itself by its name.
    own files would have to enter their door to reach it. A base class keeps its named file (`service.ts`,
    `provider.ts`); everything else the door and its files share is grouped by what the code does into a few files
    (a folder's `runtime.ts`, its `types.ts`), never a file per constant, helper or class of a few lines
-   ([file-granularity](file-granularity.md)). A scanned module whose `index` *is* the module (a feature's factory,
-   a worker, a provider) holds its own code; nothing behind it imports it.
-5. **A door decides; it never mirrors.** An `index` stands only where it holds code (rule 4's scanned module) or
+   ([file-granularity](file-granularity.md)). Implementation in the entry point follows [naming](naming.md)
+   rule 5, including for scanned modules such as workers, feature factories and providers.
+5. **A door decides; it never mirrors.** An `index` implements a small public surface under rule 4 or
    *curates* a surface — every re-exported name a chosen line. `export *` is unknown at a door: it re-exports a
    folder's contents, which is a mirror, not a decision. A folder that is a **catalog** — independent items of one
    kind, where the file *is* the item (a folder of entities, of per-feature DTOs) — has no index at all: the

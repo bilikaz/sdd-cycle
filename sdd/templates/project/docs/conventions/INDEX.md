@@ -25,7 +25,7 @@ project. Apply adopted rules to new and changed code; record project wiring and 
 | [consolidation.md](consolidation.md) | Extract only essential or near-universal duplication; code born as a copy is extracted at its second consumer |
 | [earn-the-abstraction.md](earn-the-abstraction.md) | A generic seam only for a consumer you can see; no one-caller pass-through |
 | [no-dead-code.md](no-dead-code.md) | What a change makes obsolete goes in the same change, across its whole reach |
-| [realistic-failures.md](realistic-failures.md) | Handle the failures ordinary operation reaches; a coincidence gets no code, no test and no finding; what was not settled with the user is a question, never a change |
+| [realistic-failures.md](realistic-failures.md) | Handle realistic failures only. Ask before adding an unsettled protection and identify any similar guard already in the code. |
 
 ## Failure and runtime
 
